@@ -1,3 +1,15 @@
+let bgmStarted = false;
+canvas.addEventListener("click", e => {
+
+  if (!bgmStarted) {
+    bgm1.currentTime = 0;
+    bgm1.play();
+    bgmStarted = true;
+  }
+
+  if (gameOver) return;
+
+
 const WIDTH = 16;
 const HEIGHT = 30;
 const MINES = 99;
@@ -136,6 +148,22 @@ function init() {
         `-${x * 40}px -${y * 40}px`;
 
       /* 左クリック */
+        // 以降、既存の左クリック処理
+});
+canvas.addEventListener("contextmenu", e => {
+  e.preventDefault();
+
+  if (!bgmStarted) {
+    bgm1.currentTime = 0;
+    bgm1.play();
+    bgmStarted = true;
+  }
+
+  if (gameOver) return;
+
+  // 以降、旗処理
+});
+
       cell.onclick = () => {
         unlockSE();
         if (gameOver) return;
@@ -179,3 +207,4 @@ function init() {
 }
 
 init();
+
