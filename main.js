@@ -1,15 +1,3 @@
-let bgmStarted = false;
-canvas.addEventListener("click", e => {
-
-  if (!bgmStarted) {
-    bgm1.currentTime = 0;
-    bgm1.play();
-    bgmStarted = true;
-  }
-
-  if (gameOver) return;
-
-
 const WIDTH = 16;
 const HEIGHT = 30;
 const MINES = 99;
@@ -31,6 +19,16 @@ const openSound = document.getElementById("openSound");
 const flagSound = document.getElementById("flagSound");
 
 /* ---------- Audio ---------- */
+let bgmStarted = false;
+canvas.addEventListener("click", e => {
+
+  if (!bgmStarted) {
+    bgm1.currentTime = 0;
+    bgm1.play();
+    bgmStarted = true;
+  }
+
+  if (gameOver) return;
 
 /* SE専用アンロック */
 function unlockSE() {
@@ -207,4 +205,5 @@ canvas.addEventListener("contextmenu", e => {
 }
 
 init();
+
 
